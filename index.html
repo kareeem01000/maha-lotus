@@ -133,9 +133,9 @@
 
     // sky
     var sky = ctx.createLinearGradient(0, y0, 0, y0 + h * 0.76);
-    sky.addColorStop(0, '#04060f');
-    sky.addColorStop(0.45, '#0a1026');
-    sky.addColorStop(1, '#131b3a');
+    sky.addColorStop(0, '#060a18');
+    sky.addColorStop(0.45, '#0c1330');
+    sky.addColorStop(1, '#1a2450');
     ctx.fillStyle = sky; ctx.fillRect(x0, y0, w, h);
 
     // stars
@@ -275,16 +275,19 @@
   }
 
   // ---------- laptop shell ----------
+  function drawRoomBg(t) {
+    var bg = ctx.createRadialGradient(W * 0.5, H * 0.40, 20, W * 0.5, H * 0.40, H * 0.8);
+    bg.addColorStop(0, 'rgba(26,34,62,1)');
+    bg.addColorStop(0.55, 'rgba(9,11,22,1)');
+    bg.addColorStop(1, 'rgba(3,4,9,1)');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  }
+
   function drawRoom(r, t) {
     if (r.k > 0.985) return;
     var a = 1 - r.k;
     ctx.save();
     ctx.globalAlpha = 1;
-    // desk + room
-    var bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 20, W * 0.5, H * 0.42, H * 0.75);
-    bg.addColorStop(0, 'rgba(20,26,48,' + (0.85 * a) + ')');
-    bg.addColorStop(1, 'rgba(3,4,10,' + a + ')');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
     // screen bezel
     var pad = Math.max(6, r.w * 0.012);
@@ -395,6 +398,7 @@
     ctx.fillStyle = '#04050a';
     ctx.fillRect(0, 0, W, H);
     var r = screenRect();
+    drawRoomBg(t);
     drawPond(r, t);
     drawRoom(r, t);
     drawCode(r, t);
