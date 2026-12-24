@@ -376,6 +376,7 @@
   }
 
   var lastFrame = 0;
+  var rafPending = false;
   var prevT = 0;
   function frame() {
     lastFrame = performance.now();
@@ -386,7 +387,7 @@
     for (var i = ripples.length - 1; i >= 0; i--) { ripples[i].r += 90 * 0.016; ripples[i].l -= 0.016; if (ripples[i].l <= 0) ripples.splice(i, 1); }
     draw(t);
     if (t > 5.4) document.getElementById('name').classList.add('on');
-    requestAnimationFrame(frame);
+    if (!rafPending) { rafPending = true; requestAnimationFrame(function () { rafPending = false; frame(); }); }
   }
 
   // ---------- boot ----------
