@@ -410,7 +410,9 @@
     drawCode(r, t);
   }
 
+  var lastFrame = 0;
   function frame() {
+    lastFrame = performance.now();
     var t = nowT();
     open += (openTarget - open) * 0.045;
     if (openTarget < 0.5 && t > 4.6 && !touched) { openTarget = 1; document.getElementById('hint').classList.remove('on'); }
@@ -433,6 +435,8 @@
     document.getElementById('name').classList.add('on');
   } else {
     requestAnimationFrame(frame);
+    // rAF is throttled in background tabs and some webviews; drive it ourselves if it stalls
+    setInterval(function () { if (performance.now() - lastFrame > 400) frame(); }, 120);
   }
   window.__seek = function (v) { frozen = v; open = v > 4 ? 1 : open; openTarget = open; draw(v); };
   window.__open = function () { openTarget = 1; };
